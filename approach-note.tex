@@ -1,0 +1,501 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+% ─── Encoding & Fonts ───────────────────────────────────────────────
+\usepackage{fontspec}
+\setmainfont{Helvetica Neue}[
+  BoldFont = Helvetica Neue Bold,
+  ItalicFont = Helvetica Neue Italic,
+  BoldItalicFont = Helvetica Neue Bold Italic
+]
+\setsansfont{Helvetica Neue}
+\setmonofont{Menlo}[Scale=0.85]
+
+% ─── Page Geometry ──────────────────────────────────────────────────
+\usepackage[
+  top=30mm,
+  bottom=25mm,
+  left=25mm,
+  right=25mm,
+  headheight=20mm,
+  headsep=8mm,
+  footskip=12mm
+]{geometry}
+
+% ─── Packages ───────────────────────────────────────────────────────
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{parskip}
+\usepackage{lastpage}
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage[hidelinks,colorlinks=false]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+% ─── Brand Colors ───────────────────────────────────────────────────
+\definecolor{GEPurple}{HTML}{6B2FA0}
+\definecolor{GEDarkPurple}{HTML}{4A1D75}
+\definecolor{DhvaniMaroon}{HTML}{8B2E2E}
+\definecolor{DhvaniOrange}{HTML}{E87722}
+\definecolor{AccentBlue}{HTML}{1A5276}
+\definecolor{LightGray}{HTML}{F5F5F5}
+\definecolor{MedGray}{HTML}{E0E0E0}
+\definecolor{DarkGray}{HTML}{333333}
+\definecolor{SectionBG}{HTML}{F0EBF5}
+
+% ─── Header / Footer ───────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{%
+  \raisebox{-4mm}{\includegraphics[height=12mm]{GE-Label-Inspection/Client/public/GE_HC_Logo.png}}%
+}
+\fancyhead[R]{%
+  \raisebox{-2mm}{\includegraphics[height=10mm]{logo.png}}%
+}
+\fancyfoot[C]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[GEPurple] ([yshift=8mm]current page.south west) rectangle ([yshift=0mm]current page.south east);
+  \end{tikzpicture}%
+  \vspace{-2mm}%
+  {\color{white}\footnotesize\sffamily Page \thepage\ of \pageref{LastPage} \quad\textbar\quad Confidential}%
+}
+
+% First page style (no header logos — title page has its own)
+\fancypagestyle{titlepage}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[GEPurple] ([yshift=8mm]current page.south west) rectangle ([yshift=0mm]current page.south east);
+    \end{tikzpicture}%
+    \vspace{-2mm}%
+    {\color{white}\footnotesize\sffamily Confidential — For Internal Use Only}%
+  }%
+}
+
+% ─── Section Styling ───────────────────────────────────────────────
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{GEPurple}}
+  {\thesection}{0.8em}{}
+  [\vspace{-0.5em}{\color{GEPurple}\rule{\textwidth}{1.5pt}}]
+
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{GEDarkPurple}}
+  {\thesubsection}{0.7em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{AccentBlue}}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ─── Custom Environments ────────────────────────────────────────────
+\newtcolorbox{valuebox}[1][]{%
+  enhanced,
+  colback=SectionBG,
+  colframe=GEPurple,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  breakable,
+  fonttitle=\bfseries\sffamily\color{GEPurple},
+  title={#1},
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=white,colframe=white,boxrule=0pt}
+}
+
+\newtcolorbox{keyprinciple}{%
+  enhanced,
+  colback=GEPurple!8,
+  colframe=GEPurple,
+  boxrule=1pt,
+  arc=3pt,
+  left=12pt,
+  right=12pt,
+  top=10pt,
+  bottom=10pt,
+  breakable
+}
+
+% ─── List styling ───────────────────────────────────────────────────
+\setlist[itemize]{
+  leftmargin=18pt,
+  itemsep=4pt,
+  parsep=2pt,
+  label={\color{GEPurple}\textbullet}
+}
+\setlist[itemize,2]{
+  label={\color{DhvaniOrange}--},
+  leftmargin=14pt
+}
+
+% ─── Table styling ──────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.4}
+
+% ─── Document ───────────────────────────────────────────────────────
+\begin{document}
+\thispagestyle{titlepage}
+
+% ═══════════════════════════════════════════════════════════════════
+% TITLE PAGE
+% ═══════════════════════════════════════════════════════════════════
+\begin{tikzpicture}[remember picture,overlay]
+  % Top purple band
+  \fill[GEPurple] (current page.north west) rectangle ([yshift=-55mm]current page.north east);
+  % Subtle diagonal accent
+  \fill[GEDarkPurple,opacity=0.3] ([yshift=-35mm]current page.north west) -- ([yshift=-55mm]current page.north west) -- ([yshift=-45mm,xshift=80mm]current page.north west) -- ([yshift=-25mm,xshift=80mm]current page.north west) -- cycle;
+\end{tikzpicture}
+
+\vspace*{-15mm}
+
+% Logos on title page
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedright
+  \includegraphics[height=16mm]{GE-Label-Inspection/Client/public/GE_HC_Logo.png}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedleft
+  \includegraphics[height=16mm]{logo.png}
+\end{minipage}
+
+\vspace{18mm}
+
+% Title block
+{\color{white}\fontsize{28}{34}\selectfont\bfseries\sffamily
+X-Ray Tube Label Inspection\\[4pt]
+Global Scaling Architecture}
+
+\vspace{4mm}
+{\color{white!85}\large\sffamily Approach Note — Hub-and-Spoke Deployment Strategy}
+
+\vspace{30mm}
+
+% Document info card
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=MedGray,
+  boxrule=0.5pt,
+  arc=4pt,
+  width=0.65\textwidth,
+  left=15pt,
+  right=15pt,
+  top=12pt,
+  bottom=12pt,
+  shadow={1mm}{-1mm}{0mm}{black!10}
+]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\sffamily\color{GEDarkPurple}}l X@{}}
+Customer      & GE HealthCare \\
+Prepared By   & Dhvani AI \\
+Document      & Approach Note — Global Architecture \\
+Version       & 1.0 \\
+Date          & February 2026 \\
+Classification & Confidential \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vfill
+
+{\small\color{DarkGray}\sffamily
+This document outlines the proposed architecture for scaling the X-Ray Tube Label Inspection system from a single plant deployment to a globally managed fleet of edge devices. All recommendations build on the existing proven system — no full rewrites are proposed.}
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% TABLE OF CONTENTS
+% ═══════════════════════════════════════════════════════════════════
+\tableofcontents
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 1: ARCHITECTURE OVERVIEW
+% ═══════════════════════════════════════════════════════════════════
+\section{Architecture Overview}
+
+\subsection{Target State — Hub-and-Spoke Model}
+
+The proposed global architecture follows a \textbf{hub-and-spoke model}: a central management hub connected to independent edge devices at each manufacturing plant.
+
+\vspace{6pt}
+\begin{center}
+  \includegraphics[width=\textwidth]{block-diagram.png}
+\end{center}
+\vspace{4pt}
+
+\begin{keyprinciple}
+\textbf{Key Principle:} The edge stack at each plant stays intact. The central hub is \emph{additive} — it layers management, training, and synchronization on top of what already works. No existing functionality is removed or rewritten.
+\end{keyprinciple}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 2: EDGE DEVICES
+% ═══════════════════════════════════════════════════════════════════
+\section{Edge Devices (Spoke — One Per Plant)}
+
+Each manufacturing plant has a dedicated edge device — a GPU-enabled PC on the factory floor — running the complete label inspection system. The edge device operates \textbf{fully offline}; it does not depend on a cloud connection to perform inspections. Workers use a mobile phone to capture label images, and results appear on a local screen within seconds.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Zero downtime from network outages.} If the corporate network or internet goes down, inspections continue uninterrupted. The plant floor never stops because of a connectivity issue.
+  \item \textbf{Fast response times.} All image processing (barcode reading, logo verification, OCR text checking) happens locally on the GPU. There is no round-trip to a remote server, so results are returned in under 3 seconds.
+  \item \textbf{Simple hardware footprint.} Each plant needs only one PC with a GPU, connected to the plant's local Wi-Fi. No rack servers, no cluster management, no specialized IT support at the plant level.
+  \item \textbf{Independent operation.} Each plant's system is self-contained. A problem at one plant does not affect any other plant. Inspection data (pass/fail records, images) is stored locally and remains available even if centralized systems are unreachable.
+\end{itemize}
+\end{valuebox}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 3: CENTRAL HUB
+% ═══════════════════════════════════════════════════════════════════
+\section{Central Hub (Hub — Single Deployment)}
+
+The central hub is hosted within GE's private cloud or on a bare metal VM and serves as the single point of management for the entire global fleet of edge devices. It does \textbf{not} perform inspections — it manages the content, configuration, and visibility that all plants share.
+
+The central hub consists of six components:
+
+% ── 3.1 Training Portal ──────────────────────────────────────────
+\subsection{Training Portal}
+
+A web-based application where quality engineers create and manage label definitions for new products. Instead of traveling to each plant to manually train the system, an engineer at any location opens a browser, uploads a photo of a new label, and the system automatically detects logos and text regions using AI. The engineer reviews and corrects the auto-detected results, then submits the definition for approval.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Dramatically faster onboarding of new products.} Today, training a new label requires a skilled engineer to manually draw bounding boxes around each logo and text field — a tedious, error-prone process. The training portal automates 80–90\% of this work by pre-detecting content, reducing training time from hours to minutes per label.
+  \item \textbf{No travel required.} A quality engineer in Bangalore can define labels for a product that will be inspected in Beijing. Label definitions are created once and distributed globally.
+  \item \textbf{Consistency across plants.} Every plant inspects the same label using the same definition. There is no risk of one plant having slightly different templates or OCR expectations than another.
+  \item \textbf{Built-in approval workflow.} A second authorized person must review and approve every label definition before it goes live. This enforces the separation of duties required by quality regulations and ensures no untested definition reaches the production floor.
+\end{itemize}
+\end{valuebox}
+
+% ── 3.2 Model Registry & Artifact Store ─────────────────────────
+\subsection{Model Registry \& Artifact Store}
+
+A centralized storage system that holds all the files the inspection system needs — master label images, logo templates, OCR reference text, and AI model weights. Every file is versioned, checksummed, and traceable to the person who created it and the person who approved it.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Single source of truth.} There is one authoritative copy of every template and configuration. Plants never end up with outdated or mismatched files.
+  \item \textbf{Full traceability.} For every template image on every edge device, the system can answer: who created it, when, who approved it, and what version it is. This is essential for audit readiness and regulatory compliance.
+  \item \textbf{Safe rollbacks.} If a newly deployed template causes unexpected inspection failures at a plant, the previous version can be restored instantly from the artifact store without any manual file management.
+  \item \textbf{Efficient distribution.} When a plant syncs, it downloads only the files that have changed since the last sync — not the entire dataset. This keeps network usage low and sync times short, even over limited bandwidth connections.
+\end{itemize}
+\end{valuebox}
+
+% ── 3.3 Fleet Dashboard ─────────────────────────────────────────
+\subsection{Fleet Dashboard}
+
+A real-time monitoring interface that gives global quality leadership a single view of every plant's inspection system — device health, inspection throughput, pass/fail rates, software versions, and sync status.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Global visibility from one screen.} Quality managers and plant leadership can see, at a glance, which plants are operational, which are experiencing issues, and how each plant is performing — without calling anyone or logging into individual systems.
+  \item \textbf{Proactive issue detection.} If a plant's fail rate suddenly spikes, or a device goes offline, or a sync fails, the dashboard surfaces an alert immediately. Problems are caught and addressed before they impact production schedules.
+  \item \textbf{Version compliance tracking.} The dashboard shows exactly which software version and which template version each plant is running. This makes it easy to verify that all plants have received the latest updates, which is critical during product launches or regulatory changes.
+  \item \textbf{Data-driven decision making.} Historical inspection data aggregated across plants enables trend analysis — identifying whether certain label types, product families, or plants consistently have higher defect rates, so corrective actions can be targeted.
+\end{itemize}
+\end{valuebox}
+
+% ── 3.4 PostgreSQL Database ─────────────────────────────────────
+\subsection{Central Database (PostgreSQL)}
+
+The central relational database that stores all structured metadata — plant registrations, product catalogs, user accounts, role permissions, label definitions, sync state, and a complete audit trail of every action taken in the system.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Regulatory-grade audit trail.} Every change — a template upload, a label approval, a configuration modification — is recorded with who did it, when, and what changed. This immutable audit log supports FDA 21 CFR Part 11 requirements for electronic records in medical device manufacturing.
+  \item \textbf{Reliable access control.} User roles (operator, engineer, approver, admin) and plant-level permissions are managed centrally, ensuring that only authorized personnel can create, approve, or deploy label definitions.
+  \item \textbf{Structured querying.} Unlike file-based storage, a relational database enables powerful queries: ``Show me all labels that use the CE Mark across all product families,'' or ``Which plants have not synced in the last 24 hours?'' These queries power the fleet dashboard and reporting capabilities.
+\end{itemize}
+\end{valuebox}
+
+% ── 3.5 Config Manager ──────────────────────────────────────────
+\subsection{Config Manager}
+
+A service that manages the configuration for each plant — which product families and DCAT numbers a plant inspects, sync schedules, feature flags, and threshold settings. When a plant's product mix changes (e.g., a new tube model is added to the Bangalore line), the config manager updates the plant's profile so it receives the correct templates on the next sync.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{No manual configuration at the plant.} When a new product is assigned to a plant, the change is made centrally. The plant's edge device automatically receives the relevant templates and configurations on its next sync cycle — no one needs to visit the device or manually copy files.
+  \item \textbf{Plant-scoped data delivery.} Each plant receives only the data it needs, not the entire global dataset. A plant in Beijing that only manufactures QJNP tubes does not receive Gemini templates, keeping storage lean and sync times fast.
+  \item \textbf{Centralized threshold management.} Inspection sensitivity (template matching thresholds, OCR confidence levels) can be tuned centrally per product family and pushed to all relevant plants simultaneously, ensuring uniform inspection quality.
+\end{itemize}
+\end{valuebox}
+
+% ── 3.6 Global Logo Library ─────────────────────────────────────
+\subsection{Global Logo Library}
+
+A searchable catalog of all certification marks, regulatory symbols, and company logos used across GE HealthCare's product labels worldwide — CE Mark, UL Listed, CCC Mark, WEEE Symbol, RoHS, GE logos, and others.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Reuse instead of recreate.} When an engineer trains a new label and identifies a logo, they select it from the existing library rather than cropping and naming it from scratch. This eliminates redundant work and ensures every instance of the ``CE Mark'' across all products references the same verified template.
+  \item \textbf{Regional awareness.} The logo library categorizes logos by region (EU, China, North America, Global), making it easy for engineers to identify which regulatory marks are required for a given market.
+  \item \textbf{Faster training with fewer errors.} During the semi-automated label decomposition workflow, the system suggests matching logos from the library. The engineer simply confirms or corrects the suggestion, rather than starting from a blank slate.
+\end{itemize}
+\end{valuebox}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 4: COMMUNICATION CHANNELS
+% ═══════════════════════════════════════════════════════════════════
+\section{Communication Channels}
+
+The hub and spoke communicate through two distinct channels, each purpose-built for its role:
+
+\vspace{6pt}
+\begin{center}
+\rowcolors{2}{LightGray}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X l l}
+  \toprule
+  \rowcolor{GEPurple}
+  \textcolor{white}{\textbf{Channel}} & \textcolor{white}{\textbf{What It Carries}} & \textcolor{white}{\textbf{Direction}} & \textcolor{white}{\textbf{Technology}} \\
+  \midrule
+  Code Updates & Software container images (vision pipeline, web UI, services) & Hub $\rightarrow$ Edge & Rancher + K3s \\
+  Data Sync & Templates, OCR masters, label configs, product catalog & Hub $\leftrightarrow$ Edge & HTTPS REST API \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\vspace{4pt}
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{Updates without downtime.} Template and configuration changes (new products, updated logos) are delivered as lightweight data syncs — no container rebuilds, no system restarts, no inspection interruptions. The edge device picks up new data seamlessly.
+  \item \textbf{Code updates are controlled.} Actual software changes (bug fixes, new features) go through a separate, managed deployment channel with staged rollouts — canary at one plant, then regional, then global — minimizing risk.
+  \item \textbf{Bandwidth-efficient.} Data syncs use file-level checksums to transfer only what has changed. A typical sync after adding one new label transfers less than 1\,MB. Code deployments happen infrequently and can be scheduled during maintenance windows.
+  \item \textbf{No vendor lock-in.} Both K3s and Rancher are fully open-source projects. The entire deployment stack runs on bare metal VMs or any private cloud — no proprietary cloud subscriptions required.
+\end{itemize}
+\end{valuebox}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 5: REGIONAL LABEL VARIATIONS
+% ═══════════════════════════════════════════════════════════════════
+\section{Regional Label Variations}
+
+GE HealthCare manufactures X-ray tubes for markets worldwide. Each market has its own regulatory requirements — different certification logos, different languages, different compliance text. A tube sold in Europe must carry a CE Mark and English/German text, while the same tube sold in China must carry a CCC Mark and Chinese text. The hub-and-spoke architecture handles this natively, without any special configuration or workarounds.
+
+\subsection{How It Works}
+
+Every product variant is identified by a unique \textbf{DCAT number} — GE's internal identifier for a specific product configuration. When the same tube model is manufactured for different regions, each regional variant gets its own DCAT number. Each DCAT carries its own set of label definitions — the specific logos, text, and templates required for that market.
+
+\vspace{6pt}
+\begin{center}
+\rowcolors{2}{LightGray}{white}
+\begin{tabularx}{\textwidth}{l l X}
+  \toprule
+  \rowcolor{GEPurple}
+  \textcolor{white}{\textbf{Product / DCAT}} & \textcolor{white}{\textbf{Region}} & \textcolor{white}{\textbf{Label Content}} \\
+  \midrule
+  Gemini / D3185T & Europe & CE Mark, WEEE Symbol, English text (``220--240V'') \\
+  Gemini / D3187T & China & CCC Mark, Chinese text (``220V'') \\
+  Gemini / D3189T & North America & UL Listed, FCC Mark, English text (``120V'') \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\vspace{4pt}
+
+Each variant has its own complete set of master images, logo templates, OCR reference text, and inspection configuration — all stored independently in the central hub's artifact store.
+
+\subsection{Plant-Scoped Data Delivery}
+
+Each plant is assigned the specific product variants (DCATs) it manufactures. The Config Manager in the central hub maintains this mapping. When a plant's sync agent connects, it receives \textbf{only} the label data for its assigned DCATs — nothing more.
+
+\vspace{6pt}
+\begin{center}
+\rowcolors{2}{LightGray}{white}
+\begin{tabularx}{\textwidth}{l l X}
+  \toprule
+  \rowcolor{GEPurple}
+  \textcolor{white}{\textbf{Plant}} & \textcolor{white}{\textbf{Assigned DCATs}} & \textcolor{white}{\textbf{Data Received}} \\
+  \midrule
+  Bangalore & Gemini/D3185T, Gemini/D3186T, MX100/5237529 & EU Gemini templates + MX100 templates \\
+  Beijing & Gemini/D3187T, QJNP/D3141T, QJNP/D3142T & CN Gemini templates + QJNP templates \\
+  Waukesha (USA) & Gemini/D3189T, Vamana Rad/5331186 & NA Gemini templates + Vamana Rad templates \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\vspace{4pt}
+
+A plant in Beijing never receives European label templates, and a plant in Budapest never receives Chinese ones.
+
+\begin{valuebox}[What this means for the customer]
+\begin{itemize}
+  \item \textbf{No custom software per region.} Every plant runs the exact same inspection software. The only difference between a European plant and a Chinese plant is the label data (templates, logos, OCR text) that the sync agent delivers. This eliminates the need to maintain regional software branches or custom builds.
+  \item \textbf{Adding a new region is a data task, not an engineering task.} When GE expands into a new market (e.g., launching a tube variant for South Korea), the process is: (1) create the new DCAT's label definitions in the Training Portal, (2) assign the DCAT to the manufacturing plant, (3) the sync agent delivers the templates automatically. No code changes, no new deployments, no IT involvement at the plant.
+  \item \textbf{Regulatory logos are managed globally, applied locally.} The Global Logo Library holds verified templates for all certification marks worldwide (CE, CCC, UL, WEEE, RoHS, KCC, etc.). When an engineer trains a label for a new regional variant, they pick the required marks from this shared library — consistency enforced by design.
+  \item \textbf{Plants can manufacture for multiple regions.} If a single plant produces tubes for both the European and Chinese markets, it simply gets assigned both sets of DCATs. The inspection system automatically loads the correct label definitions based on the DCAT number of the tube being inspected.
+  \item \textbf{Clear audit trail per region.} Because each regional variant is a distinct DCAT with its own label definitions, the audit trail clearly shows which templates were used for which market. During regulatory audits, GE can demonstrate exactly which inspection criteria were applied to products destined for a specific region.
+\end{itemize}
+\end{valuebox}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 6: STAKEHOLDER SUMMARY
+% ═══════════════════════════════════════════════════════════════════
+\section{Stakeholder Value Summary}
+
+\vspace{6pt}
+\begin{center}
+\rowcolors{2}{LightGray}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{38mm} X}
+  \toprule
+  \rowcolor{GEPurple}
+  \textcolor{white}{\textbf{Stakeholder}} & \textcolor{white}{\textbf{What They Get}} \\
+  \midrule
+  Plant Floor Operator & Fast, reliable inspections that work offline. No change to daily workflow. \\
+  Quality Engineer & AI-assisted training portal that reduces label onboarding from hours to minutes. Create once, deploy globally. \\
+  Quality Manager & Real-time fleet dashboard showing inspection performance, device health, and compliance status across all plants. \\
+  IT / DevOps & Managed deployments via Rancher fleet management. Data sync is automatic. No manual file transfers. No vendor lock-in --- fully open source. \\
+  Regulatory / Compliance & Complete audit trail with electronic signatures, separation of duties, version control on every artifact. FDA 21 CFR Part 11 aligned. \\
+  Global Leadership & A scalable system that adds new plants by registering a device and assigning products --- no code changes, no new infrastructure per plant. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+% ═══════════════════════════════════════════════════════════════════
+% SECTION 7: NEXT STEPS
+% ═══════════════════════════════════════════════════════════════════
+\section{Proposed Next Steps}
+
+\begin{enumerate}[leftmargin=20pt, itemsep=6pt, label={\color{GEPurple}\textbf{\arabic*.}}]
+  \item \textbf{Architecture Review} — Walk through this approach note with the GE global engineering and IT teams to align on scope and priorities.
+  \item \textbf{Pilot Plant Selection} — Identify one plant (beyond Bangalore) for the first hub-and-spoke deployment.
+  \item \textbf{Infrastructure Assessment} — Evaluate the target environment for the central hub (bare metal VM, private cloud, or hybrid) and edge device hardware at the pilot plant.
+  \item \textbf{Phase 1 Kickoff} — Begin with security hardening, central hub setup (Rancher + K3s + PostgreSQL), and sync agent development.
+  \item \textbf{Detailed Project Plan} — Develop a detailed implementation plan with milestones, resource requirements, and acceptance criteria for each phase.
+\end{enumerate}
+
+\vspace{12pt}
+
+\begin{keyprinciple}
+\textbf{Core Commitment:} Every recommendation in this architecture builds on the existing, proven inspection system. There are no full rewrites, no disruptive migrations, and no proprietary vendor dependencies. The system scales by adding a management layer on top of what already works.
+\end{keyprinciple}
+
+\vfill
+
+\begin{center}
+\color{DarkGray}\small\sffamily
+\rule{0.4\textwidth}{0.4pt}\\[6pt]
+Prepared by \textbf{Dhvani AI} for \textbf{GE HealthCare} \quad\textbar\quad February 2026\\[2pt]
+For questions or clarifications, please contact the Dhvani AI project team.
+\end{center}
+
+\end{document}
