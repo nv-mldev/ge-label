@@ -1,0 +1,3 @@
+[submodule "GE-Label-Inspection"]
+	path = GE-Label-Inspection
+	url = git@github.com:dhvani-cv/GE-Label-Inspection.git
