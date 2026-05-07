@@ -1,0 +1,23 @@
+graph TD
+    HUB["🏢 CENTRAL HUB
+    ─────────────────────
+    Label Training Portal
+    Global Logo Library
+    Artifact Store
+    Fleet Dashboard
+    Config Manager
+    Audit Trail"]
+
+    HUB -->|"① Software Updates"| S1
+    HUB -->|"① Software Updates"| S2
+    HUB -->|"① Software Updates"| S3
+    HUB <-->|"② Data Sync"| S1
+    HUB <-->|"② Data Sync"| S2
+    HUB <-->|"② Data Sync"| S3
+    S1 -->|"③ Telemetry"| HUB
+    S2 -->|"③ Telemetry"| HUB
+    S3 -->|"③ Telemetry"| HUB
+
+    S1["📍 Spoke — Bangalore"]
+    S2["📍 Spoke — Beijing"]
+    S3["📍 Spoke — Budapest"]

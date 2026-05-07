@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph HUB["Central Hub"]
+        TRAIN["Training Portal\nEngineer uploads\nnew model weights"]
+        AS["Artifact Store\nMinIO\nStores model files\nas versioned blobs"]
+        DB["PostgreSQL\nTracks every version\nchecksum · who uploaded\nwho approved · when"]
+        APP["Approver\nsigns off on\nnew model version"]
+    end
+
+    subgraph SPOKE["Edge Device"]
+        SA["Sync Agent\npulls only the\nnew model file"]
+        VB["Vision Backend\nloads updated model\non next inspection"]
+    end
+
+    TRAIN -->|"upload model file"| AS
+    AS -->|"register version + checksum"| DB
+    DB -->|"notify approver"| APP
+    APP -->|"approve → mark as active version"| DB
+    DB -->|"flag for distribution"| SA
+    SA -->|"download new model file"| VB

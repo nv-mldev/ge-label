@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Master data loaded"]) --> B
+
+    subgraph ASSEMBLY["Assembly Traveller Card"]
+        B["Display: capture Assembly traveller card"] --> C
+        C["Operator captures card image"] --> D
+        D{"Server decodes barcode / data matrix
+        Extracts Model No. + Serial No."}
+        D -->|"Match confirmed"| E(["Assembly card ✅"])
+        D -->|"Decode failed or mismatch"| D1{"Retries\nremaining?"}
+        D1 -->|Yes| C
+        D1 -->|No| FAIL1(["❌ Session END
+        Traveller card error logged"])
+    end
+
+    E --> F
+
+    subgraph INSERT["Insert Traveller Card"]
+        F["Display: capture Insert traveller card"] --> G
+        G["Operator captures card image"] --> H
+        H{"Server decodes barcode / data matrix
+        Extracts Insert Serial No."}
+        H -->|"Match confirmed"| I(["Insert card ✅"])
+        H -->|"Decode failed or mismatch"| H1{"Retries\nremaining?"}
+        H1 -->|Yes| G
+        H1 -->|No| FAIL2(["❌ Session END
+        Insert card error logged"])
+    end
+
+    I --> NEXT(["Proceed to Zone and Label Inspection"])

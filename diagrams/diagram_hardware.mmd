@@ -1,0 +1,32 @@
+graph TD
+    subgraph OPERATOR["👷 Operator"]
+        PHONE["📱 Android Mobile Phone\n─────────────────────\nAndroid 10 or above\nAuto-focus camera\nGimbal stabilisation unit\nDhvani App only"]
+    end
+
+    subgraph NETWORK["🌐 Plant Wi-Fi Network\nLocal network only · No internet required"]
+        WIFI[" "]
+    end
+
+    subgraph EDGE["🖥 Edge PC — Plant Floor"]
+        subgraph HW["Hardware"]
+            CPU["CPU\n6-core · 12-thread"]
+            RAM["RAM\n16 GB"]
+            GPU["GPU\nNVIDIA GTX 1650 or higher\nCUDA-accelerated inference"]
+            STOR["Storage\n500 GB SSD / HDD"]
+        end
+
+        subgraph SW["Software Stack"]
+            VB["Vision Backend\nImage processing pipeline"]
+            ORCH["Orchestration Layer\nMessage routing · REST API"]
+            AUTH["Auth Layer\nLogin · Sessions"]
+            DB["Local Database\nInspection records"]
+        end
+    end
+
+    subgraph DISPLAY["🖥 Monitor — Plant Floor"]
+        UI["Web UI\nLive results dashboard\nPass / Fail · Reports"]
+    end
+
+    PHONE <-->|"Socket.IO over Wi-Fi\nImage upload · Results"| NETWORK
+    NETWORK <-->|"Local network"| EDGE
+    EDGE -->|"Browser"| DISPLAY

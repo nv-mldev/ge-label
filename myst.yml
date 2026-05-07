@@ -1,0 +1,19 @@
+version: 1
+project:
+  title: GE Healthcare — X-Ray Tube Label Inspection
+  subtitle: Technical Deep Dive — Hub-and-Spoke Architecture
+  authors:
+    - name: Dhvani AI
+  license:
+    content: CC-BY-4.0
+  toc:
+    - file: technical-deep-dive.md
+  exports:
+    - format: pdf
+      template: plain_latex
+      output: exports/GE-Label-Inspection.pdf
+
+site:
+  template: book-theme
+  options:
+    hide_outline: true

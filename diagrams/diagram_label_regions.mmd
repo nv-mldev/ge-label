@@ -1,0 +1,10 @@
+graph TD
+    LABEL["📋 Label\ne.g. Main Power Label — Gemini EU Variant"]
+
+    LABEL --> TR["🔤 Text Regions\n―――――――――――――――――\nVoltage Rating · Serial Number\nModel Number · Regulatory Text\nChinese / Regional Language Text"]
+
+    LABEL --> LR["🔲 Logo Regions\n―――――――――――――――――\nCertification Marks — CE · CCC · UL\nRegulatory Symbols — WEEE · RoHS\nCompany Logos — GE Healthcare"]
+
+    TR --> OCR["OCR Engine\nExtracts text from captured region\nMatches against expected value\nstored during training\n→ PASS / FAIL per field"]
+
+    LR --> TM["Template Matching\nCompares captured region against\nmaster template pixel-by-pixel\nProduces a matching score  0 – 1\nScore must exceed threshold to PASS\n→ PASS / FAIL + score recorded"]

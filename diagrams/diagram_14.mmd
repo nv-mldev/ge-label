@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant Spoke as Spoke (every 15 min)
+    participant Hub as Fleet Dashboard
+
+    Spoke->>Spoke: collect — inspections today · pass/fail counts · avg time · service health · last sync time
+
+    Spoke->>Hub: send summary
+
+    Hub->>Hub: update dashboard
+
+    alt fail rate above threshold
+        Hub->>Hub: 🔴 raise high-fail-rate alert
+    else device has gone silent
+        Hub->>Hub: 🔴 raise device-offline alert
+    else sync not received in N hours
+        Hub->>Hub: 🟡 raise sync-overdue alert
+    end

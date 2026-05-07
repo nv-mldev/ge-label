@@ -1,0 +1,42 @@
+flowchart TD
+    A(["Label image received from mobile"]) --> B
+
+    B{"Image Quality Check
+    Is the image sharp enough to process?"}
+    B -->|FAIL| B1(["Reject — prompt retake"])
+    B -->|PASS| C
+
+    C{"Alignment
+    Register captured image to master reference
+    Correct for rotation · scale · perspective"}
+    C -->|"Too tilted or distorted"| C1(["Reject — prompt retake"])
+    C -->|PASS| D
+
+    subgraph CHECKS["Inspection Checks — run based on product configuration"]
+        D["① Logo and Symbol Check
+        Is every required certification mark,
+        regulatory symbol, and company logo
+        present and in the correct position?"]
+
+        E["② Text and OCR Check
+        Do all text fields match expected values?
+        — voltage rating
+        — serial number format
+        — model number
+        — regulatory text
+        — Chinese / regional language text"]
+
+        F["③ Alignment Check
+        Are text and logos within acceptable
+        positional tolerance relative to label edges?"]
+
+        D --> E --> F
+    end
+
+    F --> G["Compile result
+    per-check pass/fail
+    defect type and location recorded"]
+
+    G --> H{"Overall result"}
+    H --> PASS(["✅ PASS — all checks clear"])
+    H --> FAIL(["❌ FAIL — defects listed with location and type"])

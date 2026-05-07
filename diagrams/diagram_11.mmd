@@ -1,0 +1,17 @@
+flowchart LR
+    HUB["Central Hub"]
+    SPOKE["Spoke — Edge Device"]
+
+    HUB -->|"① Data Sync
+    Label templates · Configurations
+    Triggered on approval or on schedule"| SPOKE
+
+    SPOKE -->|"① Sync confirmation"| HUB
+
+    HUB -->|"② Software Updates
+    New software versions
+    Staged rollout — infrequent"| SPOKE
+
+    SPOKE -->|"③ Telemetry
+    Aggregated metrics · Health status
+    Every 15 minutes"| HUB

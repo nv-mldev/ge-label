@@ -1,0 +1,11 @@
+graph LR
+    Mobile["📱 Mobile App"]
+    Edge["🖥 Edge PC"]
+    UI["🌐 Web UI"]
+    Hub["🏢 Central Hub"]
+
+    Mobile <-->|"Socket.IO\nover Wi-Fi\nimages · results"| Edge
+    Edge <-->|"Socket.IO\nreal-time updates"| UI
+    Edge <-->|"HTTPS REST\ntemplates · configs"| Hub
+    Hub -->|"Rancher Fleet\nGitOps\ncontainer deployments"| Edge
+    Edge -->|"HTTPS REST\naggregated metrics"| Hub

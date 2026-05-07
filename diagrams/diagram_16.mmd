@@ -1,0 +1,13 @@
+flowchart LR
+    A(["New regional variant needed"]) --> B
+    B["Create new DCAT label definition
+    in Training Portal"] --> C
+    C["Approver signs off"] --> D
+    D["Assign DCAT to target plant
+    in Config Manager"] --> E
+    E["Sync agent delivers data
+    automatically on next cycle"] --> F
+    F(["Plant is ready to inspect
+    the new variant"])
+
+    style F fill:#d4edda

@@ -1,0 +1,16 @@
+flowchart TD
+    A(["New software version ready"]) --> B
+    B["Push to 1 plant — Canary"] --> C
+    C{"Canary validation
+    Run test inspections
+    Check pass rates"}
+    C -->|FAIL| C1["Rollback canary device
+    All other plants unaffected
+    Investigate root cause"]
+    C -->|PASS| D
+    D["Promote to Region
+    Deploy to all plants in same region"] --> E
+    E{"Regional validation"} -->|PASS| F
+    E -->|FAIL| E1["Rollback region — investigate"]
+    F["Promote to Global
+    Deploy to all remaining plants"]

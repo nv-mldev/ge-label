@@ -1,0 +1,39 @@
+flowchart TD
+    A(["Both traveller cards confirmed"]) --> B
+
+    subgraph ZONE["For each Zone  —  repeat until all zones done"]
+        B["Display zone reference image
+        Show operator where to point camera"] --> C
+        C["Operator captures zone image"] --> D
+        D{"Zone alignment check
+        Is label area visible and correctly framed?"}
+        D -->|"FAIL"| D1{"Retries remaining?"}
+        D1 -->|Yes| C
+        D1 -->|No| D2(["Zone FAIL logged
+        Move to next zone"])
+        D -->|"PASS"| E
+
+        subgraph LABEL["For each Label in zone  —  repeat until all labels done"]
+            E["Display label reference image
+            Show operator what to capture"] --> F
+            F["Operator captures label image"] --> G
+            G{"Image quality check
+            Is image sharp and well-lit?"}
+            G -->|"FAIL"| G1{"Retries remaining?"}
+            G1 -->|Yes| F
+            G1 -->|No| G2(["Label FAIL — unreadable image"])
+            G -->|"PASS"| H["Run Vision Inspection
+            see Section 4.4"]
+            H --> I{"All checks pass?"}
+            I -->|"PASS"| LPASS(["Label ✅ logged"])
+            I -->|"FAIL"| LFAIL(["Label ❌ logged with defect detail"])
+            LPASS --> J{"More labels\nin this zone?"}
+            LFAIL --> J
+            J -->|Yes| E
+        end
+
+        J -->|No| K{"More zones?"}
+        K -->|Yes| B
+    end
+
+    K -->|No| REPORT(["Generate Final Inspection Report"])

@@ -1,0 +1,22 @@
+flowchart TD
+    A(["New software version ready\npushed to Harbor container registry"]) --> B
+
+    B["Developer updates deployment config in Git\nimage: pythonsocket:v3.21\ntarget: bangalore-01"]
+
+    B --> C["Rancher detects Git change\nautomatically within seconds"]
+
+    C --> D["Stage 1 — Canary\nDeploy to 1 plant only\nBangalore"]
+
+    D --> E["Run validation\nTest inspections with known-good labels\nMonitor pass rates · timing · errors"]
+
+    E --> F{"Canary passes?"}
+
+    F -->|"❌ FAIL"| G["Rollback Bangalore to previous version\nRevert Git commit\nAll other plants unaffected\nInvestigate root cause"]
+
+    F -->|"✅ PASS"| H["Stage 2 — Regional\nDeploy to all plants in APAC region\nBangalore · Beijing · Tokyo"]
+
+    H --> I{"Region passes?"}
+    I -->|"❌ FAIL"| J["Rollback region\nAll other regions unaffected"]
+    I -->|"✅ PASS"| K["Stage 3 — Global\nDeploy to all remaining plants\nEurope · North America · etc."]
+
+    K --> L(["All plants on v3.21 ✅"])

@@ -1,0 +1,25 @@
+graph TD
+    ROOT["📁 data/labels/"]
+
+    ROOT --> FAM1["📁 Gemini/\nProduct Family"]
+    ROOT --> FAM2["📁 MX100/\nProduct Family"]
+
+    FAM1 --> DCAT1["📁 D3185T/\nVariant — EU"]
+    FAM1 --> DCAT2["📁 D3187T/\nVariant — CN"]
+
+    DCAT1 --> CFG1["📄 label_data.json\nInspection config for all labels\nin this variant"]
+
+    DCAT1 --> LBL1["📁 1/  — Label 1"]
+    DCAT1 --> LBL2["📁 2/  — Label 2"]
+    DCAT1 --> LBL3["📁 3/  — Label 3"]
+
+    LBL1 --> MASTER["🖼 master.jpg\nReference image for alignment"]
+    LBL1 --> REF["🖼 reference.jpg\nShown to operator before capture"]
+
+    LBL1 --> OCR["📄 OCR Region\nocr_master_data.json\nExpected text values\nfor every text field on this label\n→ inspected by OCR engine"]
+
+    LBL1 --> TMPL["📁 template/\nLogo Region\nOne .jpg per logo on this label\n→ inspected by template matching\nwith matching score 0–1"]
+
+    TMPL --> T1["🖼 CE_Mark.jpg"]
+    TMPL --> T2["🖼 GE_Logo.jpg"]
+    TMPL --> T3["🖼 WEEE_Symbol.jpg"]

@@ -1,0 +1,43 @@
+graph LR
+    subgraph HUB["Central Hub  —  GE Private Cloud / Bare Metal"]
+        TP["Training Portal
+        AI-assisted label onboarding
+        Human review + approval"]
+        AS["Artifact Store
+        Master images · Templates
+        Configurations · Model files"]
+        LL["Global Logo Library
+        All certification marks
+        and logos — versioned"]
+        FD["Fleet Dashboard
+        Real-time status of
+        every plant globally"]
+        CM["Config Manager
+        Which products each
+        plant inspects"]
+        DB["Central Database
+        Audit trail · RBAC
+        Sync state · Versioning"]
+        DM["Deployment Manager
+        Staged software rollouts
+        canary → region → global"]
+    end
+
+    subgraph SPOKE["Spoke  —  One Per Plant"]
+        direction TB
+        SV["Vision Backend"]
+        SO["Orchestration + Web UI"]
+        SA["Sync Agent  ← NEW
+        Pulls data from hub"]
+        SDB["Local Database"]
+    end
+
+    TP --> AS
+    AS --> CM
+    CM --> DB
+    FD --> DB
+    DM --> DB
+
+    CM <-->|"Data Sync"| SA
+    DM -->|"Software Updates"| SV
+    SDB -->|"Telemetry"| FD

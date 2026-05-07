@@ -1,0 +1,51 @@
+flowchart TD
+    A(["Engineer opens Training Portal"]) --> B
+
+    B["Step 1 — Upload
+    Upload a high-quality master image
+    of a correctly labelled product"] --> C
+
+    C["Step 2 — AI Auto-Detection
+    System analyses the image automatically"] --> D
+
+    subgraph DETECT["Auto-Detection runs in parallel"]
+        D1["Text Detection
+        OCR engine finds all text blocks
+        draws bounding boxes around each"]
+        D2["Logo Detection
+        Object detection model finds all
+        graphical elements and symbols"]
+    end
+
+    C --> D1
+    C --> D2
+
+    D1 --> E
+    D2 --> E
+
+    E["Step 3 — Human Review
+    Engineer sees annotated image
+    🔵 Blue boxes = detected text regions
+    🟢 Green boxes = detected logo regions"] --> F
+
+    subgraph REVIEW["Engineer verifies each region"]
+        F1["For each text region:
+        Confirm or correct extracted text
+        Tag field type — voltage · serial · regulatory etc."]
+        F2["For each logo region:
+        Select from Global Logo Library
+        or name as a new logo to add to library"]
+        F3["For missed regions:
+        Add text box or logo box manually
+        — exception, not the rule"]
+    end
+
+    E --> F1
+    E --> F2
+    E --> F3
+
+    F1 --> G
+    F2 --> G
+    F3 --> G
+
+    G["Submit for Approval"] --> APPROVAL(["Approval Workflow — Section 5.2"])

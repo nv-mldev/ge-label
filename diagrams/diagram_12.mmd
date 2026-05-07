@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant SA as Sync Agent (Spoke)
+    participant Hub as Hub Sync Service
+    participant Dash as Fleet Dashboard
+
+    SA->>Hub: request — what has changed since my last sync?
+    Hub->>Hub: identify new or updated files for this plant's assigned products
+    Hub-->>SA: list of changed files
+
+    SA->>SA: compare with local copies
+
+    loop for each changed file
+        SA->>Hub: download file
+        Hub-->>SA: file content
+    end
+
+    SA->>SA: write to local data directory
+    Note over SA: vision backend picks up new data<br/>on the next inspection — no restart needed
+
+    SA->>Hub: confirm sync complete
+    Hub->>Dash: update sync status for this plant

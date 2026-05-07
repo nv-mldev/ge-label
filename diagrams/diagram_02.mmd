@@ -1,0 +1,23 @@
+graph TD
+    Mobile["📱 Mobile App
+    Image capture
+    Results display"]
+
+    subgraph EDGE["Edge Device — Plant Floor"]
+        direction TB
+        Auth["Auth Layer
+        Login · Session control"]
+        Orch["Orchestration Layer
+        Message routing · REST API · Reports"]
+        Vision["Vision Backend
+        Image processing · GPU-accelerated"]
+        DB["Local Database
+        Inspection records · User accounts"]
+        UI["Web UI
+        Live dashboard · Training interface"]
+    end
+
+    Mobile <-->|"Wi-Fi — Socket.IO"| Orch
+    Orch <--> UI
+    Orch --> Vision
+    Orch --> DB

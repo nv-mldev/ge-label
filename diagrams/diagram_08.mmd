@@ -1,0 +1,15 @@
+flowchart LR
+    A(["All zones and labels inspected"]) --> B["Compile full report"]
+
+    B --> C["Report contents:
+    — Tube Model No. and Serial No.
+    — Insert Model No. and Serial No.
+    — DCAT No.
+    — Per-zone result: PASS / FAIL
+    — Per-label result: PASS / FAIL
+    — Defect detail: type · location · image
+    — Timestamp · Operator ID"]
+
+    C --> D["Displayed on mobile app"]
+    C --> E["Accessible in full on web dashboard"]
+    C --> F["Stored in local database"]

@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Operator opens mobile app"]) --> B
+    B{"Wi-Fi connected\nto edge server?"}
+    B -->|No| B1(["Prompt: connect to plant Wi-Fi"])
+    B -->|Yes| C
+    C["Landing screen displayed
+    — Start Inspection
+    — Training Mode  admin only"] --> D
+    D["Operator selects Model No. and DCAT No.
+    from drop-down list"] --> E
+    E["Edge server loads master data
+    for this product variant"] --> F
+    F(["Proceed to Traveller Card Verification"])

@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Engineer
+    participant Portal as Training Portal
+    actor Approver
+    participant Plants as Assigned Plants
+
+    Engineer->>Portal: submit label definition for approval
+    Portal->>Approver: notify — new definition pending review
+
+    Note over Engineer,Approver: must be a different person
+
+    Approver->>Portal: review logo identifications
+    Approver->>Portal: review text ground truth
+    Approver->>Portal: review plant and region assignment
+
+    alt approved
+        Approver->>Portal: approve
+        Portal->>Portal: mark as approved
+        Portal->>Portal: write audit record — who approved, when, what version
+        Portal->>Plants: sync agent on each assigned plant picks up on next cycle
+    else rejected
+        Approver->>Portal: reject with comments
+        Portal->>Engineer: notify — revision required
+        Engineer->>Portal: revise and resubmit
+    end
